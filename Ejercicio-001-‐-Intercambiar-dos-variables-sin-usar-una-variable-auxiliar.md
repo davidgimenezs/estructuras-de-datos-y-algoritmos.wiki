@@ -1,4 +1,40 @@
-Si se quieren intercambiar dos variables enteras sin declarar una tercera como auxiliar, una opción válida es utilizar operaciones aritméticas básicas. Este método permite modificar los valores de ambas variables directamente en memoria, sin necesidad de espacio adicional.
+## Con operaciones aritméticas
+
+Si se quieren intercambiar dos variables enteras sin declarar una tercera como auxiliar, una opción válida es utilizar operaciones aritméticas básicas. Este método modifica los valores directamente en memoria, sin necesidad de espacio adicional.
+
+Supongamos que:
+
+```
+int a = 5;
+int b = 9;
+```
+
+Aplicamos el siguiente procedimiento:
+
+1. `a = a + b;`
+
+   ```
+   a = 5 + 9 = 14
+   // ahora a = 14, b = 9
+   ```
+
+2. `b = a - b;`
+
+   ```
+   b = 14 - 9 = 5
+   // ahora a = 14, b = 5 (b tiene el valor original de a)
+   ```
+
+3. `a = a - b;`
+
+   ```
+   a = 14 - 5 = 9
+   // ahora a = 9 (valor original de b), b = 5
+   ```
+
+### Resultado final
+
+Después de ejecutar las tres líneas:
 
 ```
 a = a + b;
@@ -6,33 +42,83 @@ b = a - b;
 a = a - b;
 ```
 
-### Paso a paso
+* `a` contiene el valor original de `b` (9)
+* `b` contiene el valor original de `a` (5)
 
-1. `a = a + b;`
-   Se almacena la suma de los dos valores originales en `a`.
+Los valores fueron intercambiados correctamente sin utilizar ninguna variable auxiliar.
 
-2. `b = a - b;`
-   Como `a` ahora contiene `a + b`, al restarle el valor original de `b`, el resultado es el valor original de `a`. Ese resultado se guarda en `b`.
+## Con operaciones bitwise (XOR)
 
-3. `a = a - b;`
-   Finalmente, al restar a la suma original (`a + b`) el nuevo valor de `b` (que ya es el original de `a`), se obtiene el valor original de `b`, que se asigna a `a`.
+Otra forma de intercambiar dos variables sin una auxiliar es mediante el operador XOR (`^`), que funciona a nivel de bits. Esta técnica aprovecha las propiedades de la operación XOR:
 
-Este procedimiento garantiza que los valores de `a` y `b` queden intercambiados, sin utilizar variables adicionales.
+* Un bit XOR con sí mismo da `0`: `x ^ x = 0`
+* Un bit XOR con `0` da el mismo bit: `x ^ 0 = x`
+* Y lo más importante para este caso:
 
----
+  > Si `a = a ^ b`, y luego hacés `b = a ^ b`, entonces `b` se convierte en el valor original de `a`.
+  > Luego si hacés `a = a ^ b`, `a` toma el valor original de `b`.
 
-### Alternativa con operaciones bitwise (XOR)
+### ¿Por qué funciona?
 
-Otra forma de lograr el mismo resultado es mediante el uso del operador bit a bit XOR (`^`). Esta técnica se basa en propiedades lógicas del operador XOR que permiten codificar y recuperar información con reversibilidad:
+Supongamos que tenemos:
+
+```
+int a = 5;  // en binario: 0101
+int b = 9;  // en binario: 1001
+```
+
+Ahora aplicamos los pasos:
 
 ```
 a = a ^ b;
+```
+
+Esto da:
+
+```
+  0101  (5)
+^ 1001  (9)
+------------
+= 1100  (12) → ahora a = 12
+```
+
+```
 b = a ^ b;
+```
+
+Usamos el nuevo valor de `a` (12) y el viejo valor de `b` (9):
+
+```
+  1100  (12)
+^ 1001  (9)
+------------
+= 0101  (5) → ahora b = 5 (valor original de a)
+```
+
+```c
 a = a ^ b;
 ```
 
-Este método es útil porque:
+Ahora usamos el nuevo valor de `a` (12) y el nuevo valor de `b` (5):
 
-* No depende de sumas ni restas, por lo que evita posibles errores por overflow.
-* No requiere espacio extra.
-* Es eficiente y puede ser más rápido en algunos contextos de bajo nivel o sistemas embebidos.
+```
+  1100  (12)
+^ 0101  (5)
+------------
+= 1001  (9) → ahora a = 9 (valor original de b)
+```
+
+### Resultado
+
+Al final del proceso:
+
+* `a` contiene el valor original de `b`
+* `b` contiene el valor original de `a`
+
+Y todo esto ocurrió sin declarar variables adicionales y sin hacer sumas ni restas.
+
+### Ventajas del método XOR
+
+* **Evita overflow**: no hay riesgo de que una suma exceda el rango de un entero.
+* **Bajo nivel y eficiencia**: útil en sistemas embebidos o microcontroladores donde cada byte cuenta.
+* **Simbólico**: muestra entendimiento del manejo de bits, lo que puede ser valorado en entrevistas técnicas.
