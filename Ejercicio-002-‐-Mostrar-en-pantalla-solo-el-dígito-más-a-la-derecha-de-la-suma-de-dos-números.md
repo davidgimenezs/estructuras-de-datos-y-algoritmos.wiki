@@ -1,4 +1,4 @@
-> Enlace al código [Ejercicio 002 ‐ Mostrar en pantalla solo el dígito más a la derecha de la suma de dos números](https://github.com/davidgimenezs/estructuras-de-datos-y-algoritmos/wiki/Ejercicio-002-%E2%80%90-Mostrar-en-pantalla-solo-el-d%C3%ADgito-m%C3%A1s-a-la-derecha-de-la-suma-de-dos-n%C3%BAmeros)
+> Enlace al [código](https://github.com/davidgimenezs/estructuras-de-datos-y-algoritmos/blob/main/Semana%201/digito-derecha.c)
 
 Este algoritmo resuelve un problema común: obtener el dígito más a la derecha (unidades) del resultado de sumar dos números enteros positivos.
 
