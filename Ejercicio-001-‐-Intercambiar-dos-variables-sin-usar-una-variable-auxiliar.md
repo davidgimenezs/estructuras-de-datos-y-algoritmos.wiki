@@ -9,7 +9,8 @@ a = a - b;
 ### Paso a paso
 
 1. ```c
-a = a + b;```
+a = a + b;
+```
    Se almacena la suma de los dos valores originales en `a`.
 
 2. `b = a - b;`
