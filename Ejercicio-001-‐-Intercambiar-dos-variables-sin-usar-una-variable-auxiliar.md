@@ -39,4 +39,4 @@ Este método es útil porque:
 
 ---
 
-Si querés continuar con otras estrategias o casos relacionados, podés volver al [[índice general del repositorio](https://chatgpt.com/)](../) o seguir con la siguiente entrada teórica.
+Si querés continuar con otras estrategias o casos relacionados, podés volver al [inicio del repositorio](https://github.com/davidgimenezs/estructuras-de-datos-y-algoritmos).
