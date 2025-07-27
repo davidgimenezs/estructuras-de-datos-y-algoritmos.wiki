@@ -1,6 +1,6 @@
 Si se quieren intercambiar dos variables enteras sin declarar una tercera como auxiliar, una opción válida es utilizar operaciones aritméticas básicas. Este método permite modificar los valores de ambas variables directamente en memoria, sin necesidad de espacio adicional.
 
-```c
+```
 a = a + b;
 b = a - b;
 a = a - b;
@@ -8,9 +8,8 @@ a = a - b;
 
 ### Paso a paso
 
-1. ```c
-a = a + b;
-```
+1. ```a = a + b;```
+
    Se almacena la suma de los dos valores originales en `a`.
 
 2. `b = a - b;`
@@ -27,7 +26,7 @@ Este procedimiento garantiza que los valores de `a` y `b` queden intercambiados,
 
 Otra forma de lograr el mismo resultado es mediante el uso del operador bit a bit XOR (`^`). Esta técnica se basa en propiedades lógicas del operador XOR que permiten codificar y recuperar información con reversibilidad:
 
-```c
+```
 a = a ^ b;
 b = a ^ b;
 a = a ^ b;
