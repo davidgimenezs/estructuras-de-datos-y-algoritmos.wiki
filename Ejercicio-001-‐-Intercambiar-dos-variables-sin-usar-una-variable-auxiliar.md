@@ -8,11 +8,8 @@ a = a - b;
 
 ### Paso a paso
 
-```
-a = a + b;
-```
-
-1. Se almacena la suma de los dos valores originales en `a`.
+1. `a = a + b;`
+   Se almacena la suma de los dos valores originales en `a`.
 
 2. `b = a - b;`
    Como `a` ahora contiene `a + b`, al restarle el valor original de `b`, el resultado es el valor original de `a`. Ese resultado se guarda en `b`.
