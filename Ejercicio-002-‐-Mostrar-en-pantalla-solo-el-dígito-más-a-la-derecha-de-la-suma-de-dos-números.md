@@ -1,6 +1,6 @@
 Este algoritmo resuelve un problema común: obtener el dígito más a la derecha (unidades) del resultado de sumar dos números enteros positivos.
 
-### El enfoque directo
+## El enfoque directo
 
 La solución más directa utiliza una variable temporal para almacenar la suma y luego aplica el operador módulo (`%`) para extraer el último dígito:
 
