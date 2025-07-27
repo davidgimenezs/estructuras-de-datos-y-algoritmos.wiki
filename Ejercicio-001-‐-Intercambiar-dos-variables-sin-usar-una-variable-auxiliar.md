@@ -1,67 +1,42 @@
-## 
-¿Alguna vez te preguntaste si se puede cambiar el valor de dos variables sin usar una variable intermedia? Bueno, este pequeño programa en C lo hace posible, y en esta entrada te explico paso a paso cómo.
+Si se quieren intercambiar dos variables enteras sin declarar una tercera como auxiliar, una opción válida es utilizar operaciones aritméticas básicas. Este método permite modificar los valores de ambas variables directamente en memoria, sin necesidad de espacio adicional.
 
-c
-Copiar
-Editar
-#include<stdio.h>
-
-int main () {
-	int a, b;
-	
-	printf("Ingrese el numero a: ");
-	scanf("%d", &a);
-	printf("Ingrese el numero b: ");
-	scanf("%d", &b);
-	
-	a = a + b;
-	b = a - b;
-	a = a - b;
-
-	printf("El nuevo numero a es: %d, y el nuevo numero y: %d", a, b);
-	
-	return 0;
-}
-🧠 ¿Qué está pasando acá?
-Cuando llegás a esta parte:
-
-c
-Copiar
-Editar
+```c
 a = a + b;
 b = a - b;
 a = a - b;
-puede parecer raro al principio, pero funciona porque:
+```
 
-Primero sumás ambos valores y guardás el resultado en a.
+### Paso a paso
 
-Ahora a contiene la suma total de los dos números originales.
+1. `a = a + b;`
+   Se almacena la suma de los dos valores originales en `a`.
 
-Después, le restás a ese total el valor original de b, lo que te deja el valor original de a.
+2. `b = a - b;`
+   Como `a` ahora contiene `a + b`, al restarle el valor original de `b`, el resultado es el valor original de `a`. Ese resultado se guarda en `b`.
 
-O sea, ya lograste que b tenga el valor original de a.
+3. `a = a - b;`
+   Finalmente, al restar a la suma original (`a + b`) el nuevo valor de `b` (que ya es el original de `a`), se obtiene el valor original de `b`, que se asigna a `a`.
 
-Por último, hacés lo mismo a la inversa: le restás a la suma total el nuevo b (que es el original a), y te queda el original b en a.
+Este procedimiento garantiza que los valores de `a` y `b` queden intercambiados, sin utilizar variables adicionales.
 
-¡Y listo! Los valores se invirtieron sin usar una variable extra.
+---
 
-⚡ Bonus para cerebritos: método bitwise
-Si te animás a un nivel más nerd, también podés hacer el intercambio usando operaciones a nivel de bits:
+### Alternativa con operaciones bitwise (XOR)
 
-c
-Copiar
-Editar
+Otra forma de lograr el mismo resultado es mediante el uso del operador bit a bit XOR (`^`). Esta técnica se basa en propiedades lógicas del operador XOR que permiten codificar y recuperar información con reversibilidad:
+
+```c
 a = a ^ b;
 b = a ^ b;
 a = a ^ b;
-¿Y por qué esto funciona?
+```
 
-Porque el operador ^ (XOR) tiene propiedades especiales:
+Este método es útil porque:
 
-Cualquier número XOR con otro guarda diferencias.
+* No depende de sumas ni restas, por lo que evita posibles errores por overflow.
+* No requiere espacio extra.
+* Es eficiente y puede ser más rápido en algunos contextos de bajo nivel o sistemas embebidos.
 
-Si hacés XOR otra vez con uno de los originales, podés recuperar el otro.
+---
 
-Además, este método es rapidísimo y evita posibles problemas de overflow con números muy grandes.
-
-💡 Tip: probalo en tu compu y fijate cómo se comporta con diferentes valores, incluso negativos.
+Si querés continuar con otras estrategias o casos relacionados, podés volver al [[índice general del repositorio](https://chatgpt.com/)](../) o seguir con la siguiente entrada teórica.
