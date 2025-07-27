@@ -1,3 +1,5 @@
+> Enlace al [código](https://github.com/davidgimenezs/estructuras-de-datos-y-algoritmos/blob/main/Semana%201/perimetro-area.c)
+
 Este algoritmo calcula correctamente el área y perímetro de un triángulo, pero con un enfoque más riguroso que el típico ejercicio académico. En lugar de asumir que los valores ingresados forman un triángulo válido, primero valida si es geométricamente posible.
 
 ### El problema con el enfoque tradicional
