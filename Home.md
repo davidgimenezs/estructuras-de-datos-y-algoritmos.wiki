@@ -28,7 +28,7 @@ Esta wiki no solo explica *cómo* funcionan los algoritmos, sino también *por q
 
 ## 🚀 Empezá tu recorrido
 
-Si sos nuevo en EDA, te recomendamos empezar por la [[Semana 1](https://github.com/davidgimenezs/estructuras-de-datos-y-algoritmos#semana-1---introducci%C3%B3n-al-lenguaje-c)](https://github.com/davidgimenezs/estructuras-de-datos-y-algoritmos#semana-1---introducción-al-lenguaje-c) del repositorio, donde cubrimos los fundamentos del lenguaje C y algoritmos básicos.
+Si sos nuevo en EDA, te recomendamos empezar por la [Semana 1](https://github.com/davidgimenezs/estructuras-de-datos-y-algoritmos#semana-1---introducci%C3%B3n-al-lenguaje-c) del repositorio, donde cubrimos los fundamentos del lenguaje C y algoritmos básicos.
 
 ---
 
