@@ -1,3 +1,5 @@
+> Enlace al [código](https://github.com/davidgimenezs/estructuras-de-datos-y-algoritmos/blob/main/Semana%201/intercambiar-variable.c)
+
 ## Con operaciones aritméticas
 
 Si se quieren intercambiar dos variables enteras sin declarar una tercera como auxiliar, una opción válida es utilizar operaciones aritméticas básicas. Este método modifica los valores directamente en memoria, sin necesidad de espacio adicional.
