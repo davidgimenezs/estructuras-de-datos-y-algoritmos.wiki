@@ -36,7 +36,3 @@ Este método es útil porque:
 * No depende de sumas ni restas, por lo que evita posibles errores por overflow.
 * No requiere espacio extra.
 * Es eficiente y puede ser más rápido en algunos contextos de bajo nivel o sistemas embebidos.
-
----
-
-Si querés continuar con otras estrategias o casos relacionados, podés volver al [inicio del repositorio](https://github.com/davidgimenezs/estructuras-de-datos-y-algoritmos).
